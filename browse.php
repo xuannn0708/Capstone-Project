@@ -97,15 +97,16 @@ $whereClause = implode(" AND ", $whereConditions);
 
 // Get sessions with participant count and host info
 $query = "
-    SELECT s.*, u.username as host_name, 
-           COUNT(p.participant_id) as current_participants,
-           CASE WHEN user_participant.participant_id IS NOT NULL THEN 1 ELSE 0 END as is_joined
+    SELECT s.*, u.username AS host_name,
+           (SELECT COUNT(*) FROM participants p WHERE p.session_id = s.session_id) AS current_participants,
+           EXISTS (
+               SELECT 1
+               FROM participants up
+               WHERE up.session_id = s.session_id AND up.user_id = ?
+           ) AS is_joined
     FROM sessions s
     JOIN users u ON s.host_id = u.user_id
-    LEFT JOIN participants p ON s.session_id = p.session_id
-    LEFT JOIN participants user_participant ON s.session_id = user_participant.session_id AND user_participant.user_id = ?
     WHERE $whereClause
-    GROUP BY s.session_id
     ORDER BY s.date ASC, s.time ASC
 ";
 
