@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/db.php';
+
 session_start();
 
 // Redirect if not logged in or not an admin
@@ -234,7 +236,7 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] !== 'admin') {
       </form>
       
       <?php
-      $conn = new mysqli('localhost', 'root', '', 'bluebook_db');
+      $conn = db_mysqli();
       if ($conn->connect_error) {
           die('Connection failed: ' . $conn->connect_error);
       }

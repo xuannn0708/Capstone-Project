@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/db.php';
+
 session_start();
 if (!isset($_SESSION['username']) || $_SESSION['role'] !== 'admin') {
     header("Location: login.php");
@@ -10,7 +12,7 @@ $perPage = 10; // Reduced for better demonstration
 $offset = ($page - 1) * $perPage;
 
 
-$conn = new mysqli('localhost', 'root', '', 'bluebook_db');
+$conn = db_mysqli();
 if ($conn->connect_error) die('Connection failed: ' . $conn->connect_error);
 
 $countResult = $conn->query("SELECT COUNT(*) as total FROM `log`");

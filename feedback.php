@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/db.php';
+
 include 'header.php';
 ?>
 <link rel="stylesheet" href="css/styles.css">
@@ -23,7 +25,7 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $conn = new mysqli('localhost', 'root', '', 'bluebook_db');
+    $conn = db_mysqli();
     if ($conn->connect_error) {
         die('Connection failed: ' . $conn->connect_error);
     }

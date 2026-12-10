@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/db.php';
+
 session_start();
 
 // Check if user is logged in and is admin
@@ -12,7 +14,7 @@ $error = "";
 $success = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $conn = new mysqli("localhost", "root", "", "bluebook_db");
+    $conn = db_mysqli();
 
     if ($conn->connect_error) {
         die("Connection failed: " . $conn->connect_error);

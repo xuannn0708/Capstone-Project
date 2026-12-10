@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/db.php';
+
 session_start();
 if (!isset($_SESSION['username'])) {
     header("Location: login.php");
@@ -7,7 +9,7 @@ if (!isset($_SESSION['username'])) {
 
 // Handle user management actions
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
-    $conn = new mysqli("localhost", "root", "", "bluebook_db");
+    $conn = db_mysqli();
     
     if ($conn->connect_error) {
         die("Connection failed: " . $conn->connect_error);
@@ -35,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
 // Get users list for admin
 $users = [];
 if ($_SESSION['role'] === 'admin') {
-    $conn = new mysqli("localhost", "root", "", "bluebook_db");
+    $conn = db_mysqli();
     if (!$conn->connect_error) {
         $result = $conn->query("SELECT user_id, username, email, role, account_status, signup_date FROM users ORDER BY signup_date DESC");
         while ($row = $result->fetch_assoc()) {

@@ -81,6 +81,7 @@ CREATE TABLE `messages` (
   `sender_id` int(11) DEFAULT NULL,
   `receiver_id` int(11) DEFAULT NULL,
   `message_content` text DEFAULT NULL,
+  `is_read` tinyint(1) NOT NULL DEFAULT 0,
   `timestamp` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -107,6 +108,7 @@ CREATE TABLE `sessions` (
   `session_id` int(11) NOT NULL,
   `subject` varchar(100) NOT NULL,
   `description` text DEFAULT NULL,
+  `location` varchar(255) DEFAULT NULL,
   `host_id` int(11) DEFAULT NULL,
   `date` date NOT NULL,
   `time` time NOT NULL,

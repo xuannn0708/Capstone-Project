@@ -24,16 +24,15 @@ BlueBook is a web application for creating and joining study sessions. Users can
 
 - PHP with MySQL support
 - MySQL or MariaDB
-- A local server environment such as XAMPP, WAMP, or MAMP
 
-## Run Locally
+## Run on Wasmer
 
-1. Install and start Apache and MySQL using XAMPP, WAMP, or MAMP.
-2. Copy the project folder into the server’s web directory. For XAMPP, this is usually `htdocs`.
-3. Open phpMyAdmin and create a database named `bluebook_db`.
-4. Import the included `bluebook_db.sql` file into that database.
-5. If your local MySQL settings differ from the defaults, update the database connection settings in the PHP files.
-6. Open the app in your browser, for example:
+1. Attach the managed MySQL database to the Wasmer app.
+2. Wasmer supplies `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, and `DB_PASSWORD` to the app automatically.
+3. For an existing database, run `migrations/20261210_add_app_columns.sql` in the database explorer before deploying. It adds only the two columns the app expects if they are missing.
+4. Deploy the updated project to the `capstone-project` Wasmer app.
+5. Open the hosted site: <https://capstone-project-xuannn0708.wasmer.app/>.
 
-   ```text
-   http://localhost/Capstone-Project-main/
+The app requires all five database environment variables and has no local database fallback. For local development, provide those variables to PHP for a MySQL database you control.
+
+Do not import the full `bluebook_db.sql` dump over a database that already contains data. The dump is for creating a fresh database; it includes the `sessions.location` and `messages.is_read` columns.
