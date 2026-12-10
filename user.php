@@ -50,7 +50,7 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['username'])) {
                     <div class="feature-item">
                         <h4>📋 My Sessions</h4>
                         <p>View all the sessions you've joined or created, and manage your participation.</p>
-                        <a href="my-sessions.php" class="btn">My Sessions</a>
+                        <a href="my-session.php" class="btn">My Sessions</a>
                     </div>
                     
                     <div class="feature-item">
