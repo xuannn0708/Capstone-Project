@@ -1,5 +1,7 @@
 # Capstone-Project
 # BlueBook
+<img width="1912" height="908" alt="image" src="https://github.com/user-attachments/assets/5bca20ab-0d0b-47a2-851f-47659f0fff75" />
+
 
 BlueBook is a web application for creating and joining study sessions. Users can browse sessions, connect with other participants, message each other, and manage their profiles. Administrators can manage users and review feedback.
 
